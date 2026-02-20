@@ -1,0 +1,76 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "filecraft"
+version = "1.0.0"
+description = "Universal local file converter CLI. Convert anything. Locally. Privately."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [
+    {name = "hzt", email = "3061613175@qq.com"},
+]
+keywords = ["converter", "file", "cli", "pdf", "image", "data", "local", "privacy"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Intended Audience :: End Users/Desktop",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Utilities",
+    "Topic :: File Handling",
+]
+
+dependencies = []
+
+[project.optional-dependencies]
+image = ["Pillow>=10.0"]
+docs = [
+    "markdown>=3.5",
+    "python-docx>=1.0",
+    "pdfplumber>=0.10",
+    "markdownify>=0.12",
+]
+data = [
+    "pyyaml>=6.0",
+    "toml>=0.10; python_version<'3.11'",
+    "tomli>=2.0; python_version<'3.11'",
+    "tomli-w>=1.0",
+    "openpyxl>=3.1",
+]
+media = ["ffmpeg-python>=0.2"]
+pdf = [
+    "weasyprint>=60.0",
+    "pdfplumber>=0.10",
+]
+rich = ["rich>=13.0"]
+all = [
+    "filecraft[image]",
+    "filecraft[docs]",
+    "filecraft[data]",
+    "filecraft[pdf]",
+    "filecraft[rich]",
+]
+
+[project.scripts]
+filecraft = "filecraft.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/hzt/filecraft"
+Repository = "https://github.com/hzt/filecraft"
+Issues = "https://github.com/hzt/filecraft/issues"
+
+[tool.setuptools.packages.find]
+include = ["filecraft*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v --tb=short"
